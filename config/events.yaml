@@ -1,0 +1,31 @@
+# Upcoming calls. Edit each quarter, then run scripts/schedule_events.ps1.
+#
+# start: local start time WITH timezone offset (or a 'tz' key). KST = +09:00.
+# brief: sessions sharing a brief id are summarized into ONE brief (earnings call + analyst call).
+# webcast_url: the direct webcast/player link if you have it (from the IR events page or the
+#   "announces date" press release). If empty, the IR events page is searched for a webcast link.
+# doc_match: regex the correct press release must match (so last quarter's release is ignored).
+# docs: optional direct URLs (PDF/HTML) of press release / prepared remarks / slides.
+# max_minutes: hard stop for the capture.
+
+- id: micron-fq1-27-call
+  brief: micron-fq1-27
+  company: micron
+  kind: earnings_call
+  title: Micron FQ1 FY2027 earnings call
+  start: "2026-12-18T06:30:00+09:00"      # = 2026-12-17 14:30 MT / 13:30 PT / 16:30 ET
+  webcast_url: "https://events.q4inc.com/attendee/935326218"   # from investors.micron.com events page
+  docs: []
+  doc_match: "(?i)first[- ]quarter.{0,40}(fiscal )?2027|fiscal 2027 first|(Q1|FQ1)[- ]?(FY|fiscal )?(20)?27\\b"
+  max_minutes: 90
+
+- id: micron-fq1-27-analyst
+  brief: micron-fq1-27
+  company: micron
+  kind: analyst_call
+  title: Micron FQ1 FY2027 post-earnings analyst webcast
+  start: "2026-12-18T08:00:00+09:00"      # = 2026-12-17 15:00 PT
+  webcast_url: "https://events.q4inc.com/attendee/188336127"
+  docs: []
+  doc_match: "(?i)first[- ]quarter.{0,40}(fiscal )?2027|fiscal 2027 first|(Q1|FQ1)[- ]?(FY|fiscal )?(20)?27\\b"
+  max_minutes: 90

@@ -1,0 +1,77 @@
+# One block per tracked company. Adding a company = adding a block here (no code change).
+#
+# language / stt_model: Deepgram language code and model for the call audio.
+# audio_track: which audio stream to take from the webcast (0 = first). For Korean calls whose
+#   player offers an English interpretation track, keep 0 (original Korean) unless the player
+#   only exposes interpretation.
+# keyterms: words the speech model should be biased toward (names, product terms).
+# doc_link_patterns: regexes matched against link text/href on the IR page to find the
+#   press release, prepared remarks and slides.
+
+micron:
+  name: Micron Technology
+  ticker: MU
+  ir_events_page: https://investors.micron.com/events-and-presentations/default.aspx
+  ir_news_page: https://investors.micron.com/news-releases/default.aspx
+  language: en
+  stt_model: nova-3
+  audio_track: 0
+  speakers:
+    - Sanjay Mehrotra (President & CEO)
+    - Mark Murphy (EVP & CFO)
+    - Satya Kumar (Corporate VP, Investor Relations)
+  keyterms: [Micron, HBM, HBM3E, HBM4, HBM4E, DRAM, NAND, LPDDR5X, LPCAMM, SOCAMM, DDR5, GDDR7,
+             1-gamma, 1-beta, G9 NAND, bit shipments, bit growth, ASP, gross margin, capex,
+             Boise, Idaho fab, Clay New York, Hiroshima, Taichung, Sanjay Mehrotra, Mark Murphy,
+             hyperscaler, data center, CXL, EUV, TAM, EPS, non-GAAP]
+  doc_link_patterns: ["(?i)fiscal.*quarter.*results", "(?i)prepared remarks", "(?i)presentation", "(?i)\\.pdf"]
+
+sandisk:
+  name: Sandisk
+  ticker: SNDK
+  ir_events_page: https://investor.sandisk.com/events-and-presentations
+  ir_news_page: https://investor.sandisk.com/news-releases
+  language: en
+  stt_model: nova-3
+  audio_track: 0
+  speakers: [David Goeckeler (CEO), Luis Visoso (CFO)]
+  keyterms: [Sandisk, NAND, BiCS8, BiCS10, QLC, TLC, enterprise SSD, eSSD, Kioxia, joint venture,
+             bit growth, ASP, gross margin, HBF, high bandwidth flash, Goeckeler, Visoso]
+  doc_link_patterns: ["(?i)results", "(?i)presentation", "(?i)\\.pdf"]
+
+skhynix:
+  name: SK hynix
+  ticker: "000660.KS"
+  ir_events_page: https://www.skhynix.com/ir/UI-FR-IR06_T1/
+  language: ko            # original Korean audio; summary is still written in English
+  stt_model: nova-3
+  audio_track: 0
+  speakers: []
+  keyterms: [SK hynix, HBM, HBM3E, HBM4, DRAM, NAND, eSSD, Solidigm, M15X, Yongin, 청주, 이천,
+             용인, 영업이익, 매출, 출하량, 평균판매가격, 설비투자]
+  doc_link_patterns: ["(?i)earnings", "(?i)presentation", "(?i)\\.pdf"]
+
+samsung:
+  name: Samsung Electronics
+  ticker: "005930.KS"
+  ir_events_page: https://www.samsung.com/global/ir/ir-events-presentations/events/
+  language: ko
+  stt_model: nova-3
+  audio_track: 0
+  speakers: []
+  keyterms: [Samsung, DS, memory business, HBM, HBM3E, HBM4, DRAM, NAND, foundry, System LSI,
+             1c DRAM, V-NAND, 평택, 화성, 메모리사업부, 영업이익, 매출, 출하량]
+  doc_link_patterns: ["(?i)earnings", "(?i)presentation", "(?i)\\.pdf"]
+
+kioxia:
+  name: Kioxia
+  ticker: "285A.T"
+  ir_events_page: https://www.kioxia-holdings.com/en-jp/ir/library/result.html
+  language: ja
+  stt_model: nova-3
+  audio_track: 0
+  speakers: []
+  keyterms: [Kioxia, BiCS, NAND, SSD, Kitakami, Yokkaichi, Sandisk, CBA, QLC]
+  doc_link_patterns: ["(?i)presentation", "(?i)\\.pdf"]
+
+# CXMT: no public earnings call / IR webcast yet -- track via filings and news, not this pipeline.
